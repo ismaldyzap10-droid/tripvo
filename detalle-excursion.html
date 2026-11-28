@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle y Reserva | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <a href="excursiones.html" class="btn btn-outline btn-sm" style="margin-bottom:1.2rem;">← Volver a Excursiones</a>
+    <div id="exc-detalle"></div>
+
+    <div class="form-box" style="max-width:650px;">
+      <h2 class="section-title">Reservar Excursión</h2>
+      <p class="section-sub">Elige si irás en salida grupal con fecha fija o en modalidad personal/privada.</p>
+      <form id="form-reserva" onsubmit="crearReserva(event)">
+        <div class="form-group">
+          <label for="res-modalidad">Modalidad de la Excursión</label>
+          <select id="res-modalidad" onchange="alternarModalidadReserva()" required>
+            <option value="Grupal">Salida Grupal (Fecha fija con cupos)</option>
+            <option value="Personal">Excursión Personal / Privada (Fecha libre)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="grupo-fecha-fija">
+          <label for="res-fecha-fija">Fecha Fija Programada</label>
+          <select id="res-fecha-fija"></select>
+        </div>
+
+        <div class="form-group" id="grupo-fecha-personal" style="display:none;">
+          <label for="res-fecha-personal">Fecha deseada para tu gira personal</label>
+          <input type="date" id="res-fecha-personal">
+        </div>
+
+        <div class="form-group">
+          <label>Guía Especializado Asignado (Exclusivo de esta ruta)</label>
+          <input type="hidden" id="res-guia">
+          <div id="res-guia-info" style="background:var(--primary-soft);border:1.5px solid var(--primary);padding:0.75rem 0.9rem;border-radius:8px;font-weight:700;color:var(--sky-dark);"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="res-personas">Cantidad de Personas</label>
+          <input type="number" id="res-personas" min="1" max="20" value="1" oninput="actualizarPrecioEstimadoReserva()" required>
+        </div>
+
+        <p style="margin-bottom:1.2rem;font-weight:700;color:var(--sky-dark);">
+          Monto estimado: <span id="res-total-estimado" class="price">$0 USD</span>
+        </p>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Continuar al Pago en Línea</button>
+      </form>
+    </div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reservas.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', cargarDetalleExcursion);</script>
+</body>
+</html>

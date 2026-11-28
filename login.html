@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <div class="auth-split">
+      <div class="auth-banner">
+        <div>
+          <span class="auth-badge">República Dominicana • Turismo</span>
+          <h2>Bienvenido de nuevo a <span>Tripvo</span></h2>
+          <p>Accede a tu cuenta para gestionar tus reservaciones, revisar tu historial de compras y preparar tu próxima aventura por el Caribe.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.16);padding:1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.3);margin-top:1.5rem;">
+          <strong style="color:var(--yellow-bright);display:block;margin-bottom:0.2rem;">Salidas Grupales y Privadas</strong>
+          <span style="font-size:0.86rem;">Guías certificados y tienda equipada para cada destino.</span>
+        </div>
+      </div>
+      <div class="auth-form-side">
+        <h1 class="section-title">Iniciar Sesión</h1>
+        <p class="section-sub" style="margin-bottom:1.2rem;">Ingresa tus credenciales de viajero para continuar.</p>
+        <div id="auth-msg"></div>
+        <form onsubmit="iniciarSesion(event)" autocomplete="off">
+          <div class="form-group">
+            <label for="login-email">Correo electrónico</label>
+            <input type="email" id="login-email" name="tripvo_login_email" placeholder="tucorreo@ejemplo.com" autocomplete="off" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" name="tripvo_login_pass" placeholder="Ingresa tu contraseña" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Entrar a mi Cuenta</button>
+        </form>
+        <p style="margin-top:1.2rem;font-size:0.92rem;text-align:center;">
+          ¿Aún no tienes cuenta? <a href="registro.html" style="color:var(--primary);font-weight:800;">Crear cuenta nueva</a>
+        </p>
+      </div>
+    </div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

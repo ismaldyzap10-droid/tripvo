@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Cuenta | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <div class="auth-split">
+      <div class="auth-banner register-bg">
+        <div>
+          <span class="auth-badge">Únete a Tripvo</span>
+          <h2>Explora el paraíso con <span>Tripvo</span></h2>
+          <p>Crea tu perfil de viajero en segundos para reservar excursiones en modalidad grupal o privada y adquirir artículos reales en nuestra tienda.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.16);padding:1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.3);margin-top:1.5rem;">
+          <strong style="color:var(--yellow-bright);display:block;margin-bottom:0.2rem;">100% Personalizado</strong>
+          <span style="font-size:0.86rem;">Controla tus reservaciones, guías asignados y pedidos desde un solo lugar.</span>
+        </div>
+      </div>
+      <div class="auth-form-side">
+        <h1 class="section-title">Crear Cuenta</h1>
+        <p class="section-sub" style="margin-bottom:1.2rem;">Regístrate con tu correo personal para reservar y comprar.</p>
+        <div id="auth-msg"></div>
+        <form onsubmit="registrarUsuario(event)" autocomplete="off">
+          <div class="form-group">
+            <label for="reg-nombre">Nombre completo</label>
+            <input type="text" id="reg-nombre" name="tripvo_reg_nombre" placeholder="Ej. Camila Rodríguez" autocomplete="off" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Correo electrónico</label>
+            <input type="email" id="reg-email" name="tripvo_reg_email" placeholder="camila@ejemplo.com" autocomplete="off" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-telefono">Teléfono</label>
+            <input type="tel" id="reg-telefono" name="tripvo_reg_tel" placeholder="809-555-0199" autocomplete="off" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Contraseña</label>
+            <input type="password" id="reg-password" name="tripvo_reg_pass" placeholder="Crea una contraseña segura" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Registrarme en Tripvo</button>
+        </form>
+        <p style="margin-top:1.2rem;font-size:0.92rem;text-align:center;">
+          ¿Ya tienes cuenta? <a href="login.html" style="color:var(--primary);font-weight:800;">Inicia sesión aquí</a>
+        </p>
+      </div>
+    </div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

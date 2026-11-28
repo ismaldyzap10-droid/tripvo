@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Cuenta | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <div class="form-box">
+      <h1 class="section-title">Perfil del Cliente</h1>
+      <div id="perfil-msg"></div>
+      <form onsubmit="actualizarPerfil(event)">
+        <div class="form-group"><label>Nombre completo</label><input type="text" id="perf-nombre" required></div>
+        <div class="form-group"><label>Correo electrónico</label><input type="email" id="perf-email" disabled></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" id="perf-telefono"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Guardar Cambios</button>
+      </form>
+      <div style="margin-top:1.5rem;display:flex;gap:0.6rem;">
+        <a href="mis-reservas.html" class="btn btn-outline" style="flex:1;">Mis Reservas</a>
+        <a href="mis-compras.html" class="btn btn-outline" style="flex:1;">Mis Compras</a>
+      </div>
+    </div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', cargarPerfil);</script>
+</body>
+</html>

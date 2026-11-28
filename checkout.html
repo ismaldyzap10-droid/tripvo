@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Pedido | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <div class="form-box">
+      <h1 class="section-title">Datos de Entrega del Pedido</h1>
+      <p class="section-sub">Indica dónde deseas recibir tus artículos antes de pasar al pago en línea.</p>
+      <form onsubmit="finalizarPedido(event)">
+        <div class="form-group"><label>Dirección de entrega o punto de encuentro de excursión</label><input type="text" id="chk-direccion" placeholder="Ej. Punto de salida Bayahíbe" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Continuar al Pago en Línea</button>
+      </form>
+    </div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tienda.js"></script>
+</body>
+</html>

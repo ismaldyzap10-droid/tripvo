@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas de Giras | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <h1 class="section-title">Estadísticas y Participación en Giras</h1>
+    <p class="section-sub">Indicadores cuantitativos de asistencia por excursión, distribución porcentual y preferencias de modalidad.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Turistas Acumulados</div>
+        <div class="kpi-value" id="kpi-turistas">0</div>
+        <div class="kpi-note">Total histórico + reservas activas</div>
+      </div>
+      <div class="kpi-card yellow-accent">
+        <div class="kpi-label">Reservas Nuevas</div>
+        <div class="kpi-value" id="kpi-reservas">0</div>
+        <div class="kpi-note">Registradas en el sistema</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ingresos por Excursiones</div>
+        <div class="kpi-value" id="kpi-ingresos-giras">$0 USD</div>
+        <div class="kpi-note">Reservas pagadas en línea</div>
+      </div>
+      <div class="kpi-card yellow-accent">
+        <div class="kpi-label">Ventas en Tienda</div>
+        <div class="kpi-value" id="kpi-ingresos-tienda">$0 USD</div>
+        <div class="kpi-note">Pedidos completados</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;margin-bottom:2rem;">
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Frecuencia por Destino</span>
+          <h2 class="card-title" style="margin-bottom:1rem;">Turistas por Excursión</h2>
+          <div id="grafico-giras"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <span class="card-tag">Modalidad de Gira</span>
+          <h2 class="card-title" style="margin-bottom:1rem;">Grupal (Fecha Fija) vs. Personal</h2>
+          <div id="resumen-modalidades"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Excursión</th>
+            <th>Categoría</th>
+            <th>Guía Asignado</th>
+            <th>Base</th>
+            <th>Nuevas</th>
+            <th>Total Turistas</th>
+            <th>% Participación</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-estadisticas"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/estadisticas.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', renderEstadisticas);</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <h1 class="section-title">Carrito de Compras</h1>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Producto</th><th>Precio Unitario</th><th>Cantidad</th><th>Subtotal</th><th>Acción</th></tr></thead>
+        <tbody id="tabla-carrito"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <h2>Total a Pagar: <span id="carrito-total" class="price">$0 USD</span></h2>
+      <div style="display:flex;gap:0.6rem;">
+        <a href="tienda.html" class="btn btn-outline">Seguir Comprando</a>
+        <a href="checkout.html" class="btn btn-primary">Finalizar Pedido</a>
+      </div>
+    </div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tienda.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', renderCarrito);</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tripvo | Excursiones, Guías y Tienda de Aventura</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <section class="hero">
+    <h1>Explora República Dominicana con <span>Tripvo</span></h1>
+    <p>10 destinos con guías asignados, salidas grupales en fechas fijas o tours personales y tienda de aventura.</p>
+    <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+      <a href="excursiones.html" class="btn btn-yellow">Ver 10 Excursiones</a>
+      <a href="guias.html" class="btn btn-primary">Guías y Contacto</a>
+      <a href="tienda.html" class="btn btn-light-outline">Ir a la Tienda</a>
+      <a href="estadisticas.html" class="btn btn-light-outline">Estadísticas</a>
+    </div>
+  </section>
+  <main class="container">
+    <h2 class="section-title">Destinos Destacados</h2>
+    <p class="section-sub">Cada excursión cuenta con guía asignado y fechas fijas de salida grupal o opción personal.</p>
+    <div id="grid-destacadas" class="grid"></div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reservas.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => renderExcursiones('grid-destacadas', 4));</script>
+</body>
+</html>

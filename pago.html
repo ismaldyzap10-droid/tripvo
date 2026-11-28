@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago en Línea | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <h1 class="section-title">Pasarela de Pago en Línea</h1>
+    <p class="section-sub">Completa tu pago de forma segura para confirmar tu reserva o pedido de tienda.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.5rem;align-items:start;">
+      <div class="card">
+        <div class="card-body" id="resumen-pago"></div>
+      </div>
+      <div class="form-box" style="margin:0;max-width:100%;">
+        <h2 class="section-title" style="font-size:1.4rem;">Método de Pago</h2>
+        <form id="form-pago-online" onsubmit="procesarPagoEnLinea(event)">
+          <div class="form-group">
+            <label for="pago-metodo">Selecciona método de pago</label>
+            <select id="pago-metodo" onchange="alternarCamposMetodoPago()" required>
+              <option value="Tarjeta">Tarjeta de Crédito / Débito</option>
+              <option value="Transferencia">Transferencia Bancaria</option>
+              <option value="Efectivo">Efectivo en Punto de Salida / Entrega</option>
+            </select>
+          </div>
+          <div id="campos-tarjeta">
+            <div class="form-group"><label>Titular de la Tarjeta</label><input type="text" placeholder="Nombre completo"></div>
+            <div class="form-group"><label>Número de Tarjeta</label><input type="text" maxlength="19" placeholder="•••• •••• •••• 4242"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+              <div class="form-group"><label>Vencimiento</label><input type="text" maxlength="5" placeholder="MM/AA"></div>
+              <div class="form-group"><label>CVV</label><input type="password" maxlength="4" placeholder="123"></div>
+            </div>
+          </div>
+          <div id="campos-transferencia" style="display:none;">
+            <div class="form-group"><label>Banco y Número de Comprobante</label><input type="text" placeholder="Ej. Banco Popular - Ref. #99210"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Confirmar y Pagar Ahora</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pagos.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', cargarResumenPago);</script>
+</body>
+</html>

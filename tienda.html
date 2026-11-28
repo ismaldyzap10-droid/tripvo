@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Excursiones | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <h1 class="section-title">Tienda Tripvo (30 Artículos Reales)</h1>
+    <p class="section-sub">Refrescos fríos, Cheetos, vasos térmicos, artículos dominicanos, equipamiento de playa y aventura con fotografías reales.</p>
+    <div class="filters">
+      <button class="filter-btn active" onclick="renderTienda('Todas', this)">Todos (30)</button>
+      <button class="filter-btn" onclick="renderTienda('Bebidas y Refrescos', this)">Bebidas y Refrescos (5)</button>
+      <button class="filter-btn" onclick="renderTienda('Snacks', this)">Snacks y Cheetos (5)</button>
+      <button class="filter-btn" onclick="renderTienda('Artículos Dominicanos', this)">Artículos Dominicanos (5)</button>
+      <button class="filter-btn" onclick="renderTienda('Playa', this)">Playa (5)</button>
+      <button class="filter-btn" onclick="renderTienda('Aventura', this)">Aventura (5)</button>
+      <button class="filter-btn" onclick="renderTienda('Accesorios', this)">Accesorios (5)</button>
+    </div>
+    <div id="grid-tienda" class="grid"></div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tienda.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => renderTienda());</script>
+</body>
+</html>

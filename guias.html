@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guías y Contacto | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <h1 class="section-title">Guías Certificados Tripvo</h1>
+    <p class="section-sub">Conoce a los guías asignados a cada ruta, consulta su contacto directo o escríbenos para asistencia.</p>
+    <div id="grid-guias" class="grid"></div>
+
+    <!-- Sección de Contacto y Asistencia ubicada debajo de los Guías -->
+    <section id="contacto-asistencia" class="asistencia-box">
+      <h2 class="section-title">Contacto y Asistencia Directa</h2>
+      <p class="section-sub">¿Deseas coordinar con un guía, cotizar una gira personal/grupal o recibir asistencia sobre tu reserva?</p>
+      <div id="contacto-msg"></div>
+      <form id="form-contacto-guia" onsubmit="enviarConsultaContacto(event)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+          <div class="form-group">
+            <label for="cnt-nombre">Tu nombre</label>
+            <input type="text" id="cnt-nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="cnt-correo">Tu correo electrónico</label>
+            <input type="email" id="cnt-correo" required>
+          </div>
+          <div class="form-group">
+            <label for="cnt-guia">Guía o área de asistencia</label>
+            <select id="cnt-guia"></select>
+          </div>
+          <div class="form-group">
+            <label for="cnt-motivo">Motivo</label>
+            <select id="cnt-motivo">
+              <option>Consulta directa con guía</option>
+              <option>Cotización de excursión personal o grupal</option>
+              <option>Asistencia con reserva o pago</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cnt-mensaje">Mensaje</label>
+          <textarea id="cnt-mensaje" rows="3" placeholder="Escribe tu consulta, fecha tentativa o duda..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-yellow">Enviar Mensaje de Asistencia</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const db = getDB();
+      document.getElementById('grid-guias').innerHTML = db.guias.map(g => {
+        const excGuia = db.excursiones.filter(e => e.guiaAsignadoId === g.id);
+        const girasAsignadas = excGuia.map(e => e.titulo).join(', ');
+        const primeraExcId = excGuia.length ? excGuia[0].id : 1;
+        return `
+          <article class="card">
+            <img src="${g.imagen}" alt="${g.nombre}">
+            <div class="card-body">
+              <span class="card-tag">${g.especialidad} • ★ ${g.calificacion}</span>
+              <h3 class="card-title">${g.nombre}</h3>
+              <p class="card-text">
+                ${g.bio}<br><br>
+                <strong>Giras asignadas:</strong> ${girasAsignadas || 'Apoyo general'}<br>
+                <strong>Idiomas:</strong> ${g.idiomas} | <strong>Exp:</strong> ${g.experiencia}<br>
+                <strong>Teléfono:</strong> ${g.telefono}<br>
+                <strong>Correo:</strong> ${g.correo}
+              </p>
+              <div class="card-footer">
+                <a href="#contacto-asistencia" onclick="seleccionarGuiaContacto('${g.nombre}')" class="btn btn-outline btn-sm">Contactar</a>
+                <a href="detalle-excursion.html?id=${primeraExcId}" class="btn btn-primary btn-sm">Reservar</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const sel = document.getElementById('cnt-guia');
+      sel.innerHTML = db.guias.map(g => `<option value="${g.nombre}">${g.nombre} (${g.especialidad})</option>`).join('') +
+        `<option value="Soporte General Tripvo">Soporte General Tripvo</option>`;
+    });
+
+    function seleccionarGuiaContacto(nombreGuia) {
+      const sel = document.getElementById('cnt-guia');
+      if (sel) sel.value = nombreGuia;
+    }
+
+    function enviarConsultaContacto(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.mensajesContacto = db.mensajesContacto || [];
+      db.mensajesContacto.push({
+        id: Date.now(),
+        fecha: new Date().toLocaleDateString(),
+        nombre: document.getElementById('cnt-nombre').value.trim(),
+        correo: document.getElementById('cnt-correo').value.trim(),
+        guiaNombre: document.getElementById('cnt-guia').value,
+        motivo: document.getElementById('cnt-motivo').value,
+        mensaje: document.getElementById('cnt-mensaje').value.trim()
+      });
+      saveDB(db);
+      document.getElementById('contacto-msg').innerHTML = '<div class="alert alert-success">Mensaje registrado. Un guía o nuestro equipo de asistencia te responderá pronto.</div>';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

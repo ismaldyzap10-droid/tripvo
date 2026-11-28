@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excursiones | Tripvo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container">
+    <h1 class="section-title">Catálogo de Excursiones (10 Destinos)</h1>
+    <p class="section-sub">Filtra por categoría y revisa el guía asignado, próxima fecha fija y cupos disponibles.</p>
+    <div class="filters">
+      <button class="filter-btn active" onclick="renderExcursiones('grid-excursiones', null, 'Todas', this)">Todas (10)</button>
+      <button class="filter-btn" onclick="renderExcursiones('grid-excursiones', null, 'Playa', this)">Playa</button>
+      <button class="filter-btn" onclick="renderExcursiones('grid-excursiones', null, 'Aventura', this)">Aventura</button>
+      <button class="filter-btn" onclick="renderExcursiones('grid-excursiones', null, 'Naturaleza', this)">Naturaleza</button>
+      <button class="filter-btn" onclick="renderExcursiones('grid-excursiones', null, 'Montaña', this)">Montaña</button>
+      <button class="filter-btn" onclick="renderExcursiones('grid-excursiones', null, 'Ecoturismo', this)">Ecoturismo</button>
+    </div>
+    <div id="grid-excursiones" class="grid"></div>
+  </main>
+  <footer id="main-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reservas.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => renderExcursiones('grid-excursiones'));</script>
+</body>
+</html>
