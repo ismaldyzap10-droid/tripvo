@@ -1,0 +1,1 @@
+Coloca aquí tus fotos locales (por ejemplo: refresco-naranja.jpg, vaso-termico.jpg, cheetos.jpg, pelotas-playa.jpg, nevera-portatil.jpg) y enlázalas en js/data.js como 'img/nombre-de-foto.jpg'.
